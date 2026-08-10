@@ -16,9 +16,7 @@ Ghost waits for MySQL to accept connections before starting, which avoids first-
 
 ### Option A — Marketplace template
 
-After this template is published:
-
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/ghost-cms-v2)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/ghost-cms-v2)
 
 ### Option B — Railway CLI (this repo)
 

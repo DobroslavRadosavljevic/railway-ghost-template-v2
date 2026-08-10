@@ -1,0 +1,24 @@
+{
+  "name": "railway-ghost-template-v2",
+  "version": "1.0.0",
+  "description": "One-click / CLI template that deploys a **fully configured Ghost 6** publishing platform with MySQL, persistent content storage, private DB networking, and a public HTTPS domain.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DobroslavRadosavljevic/railway-ghost-template-v2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/DobroslavRadosavljevic/railway-ghost-template-v2/issues"
+  },
+  "homepage": "https://github.com/DobroslavRadosavljevic/railway-ghost-template-v2#readme",
+  "devDependencies": {
+    "railway": "^3.8.1",
+    "typescript": "^7.0.2"
+  }
+}

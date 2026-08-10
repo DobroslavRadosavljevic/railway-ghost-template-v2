@@ -1,7 +1,7 @@
 import {
   defineRailway,
-  github,
   group,
+  image,
   mysql,
   project,
   service,
@@ -9,23 +9,21 @@ import {
 } from "railway/iac";
 
 /**
- * Fully configured Ghost CMS on Railway:
- * - Ghost 6 via this repo's Dockerfile (MySQL readiness wait)
- * - Managed MySQL
- * - Persistent content volume at /var/lib/ghost/content
- * - Public URL wired to Railway's generated domain
+ * Fully configured Ghost CMS on Railway.
+ * Live reference project: ghost-cms-v2
  */
 export default defineRailway(() => {
   const db = mysql("MySQL");
 
-  const content = volume("ghost-content", {
-    sizeMB: 5120,
+  const content = volume("ghost-volume", {
+    sizeMB: 5000,
   });
 
   const ghost = service("Ghost", {
-    source: github("DobroslavRadosavljevic/railway-ghost-template-v2", {
-      branch: "main",
-    }),
+    source: image("ghost:6-alpine"),
+    // Wait for MySQL before Ghost boots (avoids first-boot migration races).
+    start:
+      'sh -c \'node -e "const n=require(\\"net\\");const h=process.env.database__connection__host;const p=+(process.env.database__connection__port||3306);const t=Date.now();(function w(){const s=n.connect(p,h,()=>{s.end();console.log(\\"mysql ready\\");process.exit(0)});s.on(\\"error\\",()=>{if(Date.now()-t>120000)process.exit(1);setTimeout(w,2000)})})()" && node current/index.js\'',
     volumeMounts: {
       "/var/lib/ghost/content": content,
     },
@@ -45,7 +43,7 @@ export default defineRailway(() => {
 
   const stack = group("Ghost CMS", [ghost, db, content]);
 
-  return project("ghost-cms", {
+  return project("ghost-cms-v2", {
     resources: [stack],
   });
 });
