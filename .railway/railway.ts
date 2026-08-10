@@ -38,6 +38,14 @@ export default defineRailway(() => {
       url: "https://${{RAILWAY_PUBLIC_DOMAIN}}",
       server__host: "0.0.0.0",
       server__port: "2368",
+      // Resend SMTP — set secrets in Railway Variables (do not commit API keys).
+      // Required on Pro+ for outbound SMTP. See .env.example for local compose.
+      mail__transport: "SMTP",
+      mail__options__host: "smtp.resend.com",
+      mail__options__port: "465",
+      mail__options__secure: "true",
+      mail__options__auth__user: "resend",
+      // mail__from / mail__options__auth__pass: set in dashboard or CLI
     },
   });
 

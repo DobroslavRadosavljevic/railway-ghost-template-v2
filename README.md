@@ -55,24 +55,31 @@ railway config apply   # after reviewing the plan
 
 1. Open `https://<your-domain>/ghost`
 2. Create the admin account and publication
-3. (Optional) Add SMTP variables for members / newsletters:
+3. Wire **Resend SMTP** for transactional email (Pro+ required for outbound SMTP):
 
-```text
-mail__transport=SMTP
-mail__from=noreply@yourdomain.com
-mail__options__host=smtp.mailgun.org
-mail__options__port=587
-mail__options__auth__user=<smtp-user>
-mail__options__auth__pass=<smtp-password>
+```bash
+railway variable set \
+  mail__transport=SMTP \
+  'mail__from=noreply@yourdomain.com' \
+  mail__options__host=smtp.resend.com \
+  mail__options__port=465 \
+  mail__options__secure=true \
+  mail__options__auth__user=resend \
+  --service Ghost
+
+printf '%s' 're_YOUR_API_KEY' | railway variable set mail__options__auth__pass --stdin --service Ghost
 ```
+
+`mail__from` must use a domain verified in Resend. Bulk newsletters still need Mailgun in Ghost Admin.
 
 ## Local development
 
 ```bash
+cp .env.example .env   # set Resend mail__from + mail__options__auth__pass
 docker compose up --build
 ```
 
-Then open http://localhost:2368/ghost
+Then open http://localhost:2368/ghost. Mail vars are documented in `.env.example` and passed through `docker-compose.yml`.
 
 ## Notes
 

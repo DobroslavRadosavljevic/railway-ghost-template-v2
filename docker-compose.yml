@@ -20,9 +20,13 @@ services:
     build: .
     ports:
       - "2368:2368"
+    # Optional Resend SMTP: cp .env.example .env and fill mail__from + mail__options__auth__pass
+    env_file:
+      - path: .env
+        required: false
     environment:
       NODE_ENV: production
-      url: http://localhost:2368
+      url: ${url:-http://localhost:2368}
       database__client: mysql
       database__connection__host: mysql
       database__connection__port: "3306"
