@@ -81,6 +81,10 @@ Then open http://localhost:2368/ghost
 - Do not set an HTTP healthcheck path on Ghost by default — Ghost redirects many public paths to the canonical `url`, and Railway healthchecks need a direct `200`.
 - Custom themes uploaded in admin persist on the content volume.
 
+## Creating Railway templates
+
+See [CREATE_TEMPLATE.md](CREATE_TEMPLATE.md) for the full CLI workflow, publish requirements, and pitfalls learned while shipping this template.
+
 ## License
 
 MIT
